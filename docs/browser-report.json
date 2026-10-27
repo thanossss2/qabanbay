@@ -1,0 +1,25 @@
+{
+  "offline": true,
+  "state": {
+    "best_time": 41.9999999999989,
+    "boar_hp": 0,
+    "boar_state": "down",
+    "boar_timer": 0.45,
+    "boar_x": 4552.90576171875,
+    "collected": 6,
+    "completed": true,
+    "elapsed": 41.9999999999989,
+    "facing": 1,
+    "hp": 2,
+    "paused": false,
+    "phase": "WON",
+    "x": 4379.6533203125,
+    "y": 550
+  },
+  "errors": [],
+  "logs": [
+    "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org",
+    "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL",
+    "Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support."
+  ]
+}
