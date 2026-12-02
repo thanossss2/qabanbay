@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://d082tgn8d80v4"]
+
+[ext_resource type="Script" uid="uid://dyv82e0frer4a" path="res://scripts/campaign_map.gd" id="1"]
+[ext_resource type="Script" uid="uid://bvj6hn8psl5uh" path="res://scripts/editor/map_preview.gd" id="2"]
+
+[node name="CampaignMap" type="Node2D" unique_id=205347809]
+script = ExtResource("1")
+
+[node name="MapLayout" type="Node2D" parent="." unique_id=1043360064]
+script = ExtResource("2")
+
+[node name="Level1" type="Marker2D" parent="MapLayout" unique_id=1853604727]
+position = Vector2(160, 528)
+
+[node name="Level2" type="Marker2D" parent="MapLayout" unique_id=1387916892]
+position = Vector2(325, 385)
+
+[node name="Level3" type="Marker2D" parent="MapLayout" unique_id=1306020730]
+position = Vector2(503, 470)
+
+[node name="Level4" type="Marker2D" parent="MapLayout" unique_id=862304005]
+position = Vector2(663, 319)
+
+[node name="Level5" type="Marker2D" parent="MapLayout" unique_id=1838382996]
+position = Vector2(798, 225)

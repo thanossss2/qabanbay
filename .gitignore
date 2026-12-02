@@ -1,3 +1,6 @@
 .godot/
+.runtime*/
 build/
-*.tmp
+downloads/
+__pycache__/
+*.pyc

@@ -1,6 +1,1370 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=4 format=3]
 
-[ext_resource type="Script" path="res://scripts/game.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/level_two.gd" id="1"]
 
-[node name="Qabanbay" type="Node2D"]
+[ext_resource type="Script" path="res://scripts/editor/level_layout.gd" id="2"]
+
+[ext_resource type="Script" path="res://scripts/editor/level_item.gd" id="3"]
+
+[node name="Level1" type="Node2D"]
+
 script = ExtResource("1")
+
+chapter_number = 1
+
+
+
+
+herd_tracks = PackedFloat32Array(2697, 4300, 6900, 10050)
+
+[node name="Layout" type="Node2D" parent="."]
+
+script = ExtResource("2")
+
+chapter_number = 1
+
+world_length = 13650.0
+
+arena_start = 11650.0
+
+exit_x = 13200.0
+
+
+
+
+[node name="Rocks" type="Node2D" parent="Layout"]
+
+
+
+
+[node name="Gaps" type="Node2D" parent="Layout"]
+
+
+
+
+[node name="Platforms" type="Node2D" parent="Layout"]
+
+
+
+
+[node name="Spikes" type="Node2D" parent="Layout"]
+
+
+
+
+[node name="Guards" type="Node2D" parent="Layout"]
+
+
+
+
+[node name="Charms" type="Node2D" parent="Layout"]
+
+
+
+
+[node name="Scenery" type="Node2D" parent="Layout"]
+
+
+
+
+[node name="Checkpoints" type="Node2D" parent="Layout"]
+
+
+
+
+[node name="Hero_Spawn001" type="Marker2D" parent="Layout"]
+
+position = Vector2(180, 550)
+
+script = ExtResource("3")
+
+kind = "hero_spawn"
+
+dimensions = Vector2(80, 50)
+
+
+
+
+[node name="Elder001" type="Marker2D" parent="Layout"]
+
+position = Vector2(390, 550)
+
+script = ExtResource("3")
+
+kind = "elder"
+
+dimensions = Vector2(80, 50)
+
+
+
+
+[node name="Boss_Spawn001" type="Marker2D" parent="Layout"]
+
+position = Vector2(11930, 550)
+
+script = ExtResource("3")
+
+kind = "boss_spawn"
+
+dimensions = Vector2(80, 50)
+
+
+
+
+[node name="Gap008" type="Marker2D" parent="Layout/Gaps"]
+
+position = Vector2(9697, 550)
+
+script = ExtResource("3")
+
+kind = "stream"
+
+dimensions = Vector2(100, 60)
+
+
+
+
+[node name="Gap012" type="Marker2D" parent="Layout/Gaps"]
+
+position = Vector2(6111, 550)
+
+script = ExtResource("3")
+
+kind = "stream"
+
+dimensions = Vector2(100, 60)
+
+
+
+
+[node name="Decor006" type="Marker2D" parent="Layout/Scenery"]
+
+position = Vector2(2094, 550)
+
+script = ExtResource("3")
+
+kind = "decor"
+
+dimensions = Vector2(50, 32)
+
+prop_name = "grass_tuft"
+
+
+
+
+[node name="Rock001" type="Marker2D" parent="Layout/Rocks"]
+
+position = Vector2(2148, 550)
+
+script = ExtResource("3")
+
+kind = "rock"
+
+dimensions = Vector2(85, 45)
+
+
+
+
+[node name="Charm030" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(2123, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Charm031" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(2168, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Charm032" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(2187, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Decor008" type="Marker2D" parent="Layout/Scenery"]
+
+position = Vector2(3275, 550)
+
+script = ExtResource("3")
+
+kind = "decor"
+
+dimensions = Vector2(50, 32)
+
+prop_name = "grass_tuft"
+
+
+
+
+[node name="Rock002" type="Marker2D" parent="Layout/Rocks"]
+
+position = Vector2(3314, 550)
+
+script = ExtResource("3")
+
+kind = "rock"
+
+dimensions = Vector2(85, 45)
+
+
+
+
+[node name="Charm033" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(3275, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Charm034" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(3289, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Charm035" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(3328, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Decor009" type="Marker2D" parent="Layout/Scenery"]
+
+position = Vector2(3810, 550)
+
+script = ExtResource("3")
+
+kind = "decor"
+
+dimensions = Vector2(50, 32)
+
+prop_name = "grass_tuft"
+
+
+
+
+[node name="Rock003" type="Marker2D" parent="Layout/Rocks"]
+
+position = Vector2(3850, 550)
+
+script = ExtResource("3")
+
+kind = "rock"
+
+dimensions = Vector2(85, 45)
+
+
+
+
+[node name="Decor010" type="Marker2D" parent="Layout/Scenery"]
+
+position = Vector2(3721, 550)
+
+script = ExtResource("3")
+
+kind = "decor"
+
+dimensions = Vector2(160, 235)
+
+prop_name = "tree"
+
+
+
+
+[node name="Charm036" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(3810, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Charm037" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(3824, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Charm038" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(3863, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Decor014" type="Marker2D" parent="Layout/Scenery"]
+
+position = Vector2(4560, 550)
+
+script = ExtResource("3")
+
+kind = "decor"
+
+dimensions = Vector2(50, 32)
+
+prop_name = "grass_tuft"
+
+
+
+
+[node name="Rock006" type="Marker2D" parent="Layout/Rocks"]
+
+position = Vector2(4599, 550)
+
+script = ExtResource("3")
+
+kind = "rock"
+
+dimensions = Vector2(85, 45)
+
+
+
+
+[node name="Charm045" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(4560, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Charm046" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(4574, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Charm047" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(4613, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Decor015" type="Marker2D" parent="Layout/Scenery"]
+
+position = Vector2(5095, 550)
+
+script = ExtResource("3")
+
+kind = "decor"
+
+dimensions = Vector2(50, 32)
+
+prop_name = "grass_tuft"
+
+
+
+
+[node name="Charm048" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(5095, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Charm049" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(5109, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Decor018" type="Marker2D" parent="Layout/Scenery"]
+
+position = Vector2(5273, 550)
+
+script = ExtResource("3")
+
+kind = "decor"
+
+dimensions = Vector2(50, 32)
+
+prop_name = "grass_tuft"
+
+
+
+
+[node name="Rock010" type="Marker2D" parent="Layout/Rocks"]
+
+position = Vector2(5313, 550)
+
+script = ExtResource("3")
+
+kind = "rock"
+
+dimensions = Vector2(85, 45)
+
+
+
+
+[node name="Charm057" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(5273, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Charm058" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(5287, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Charm059" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(5327, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Decor019" type="Marker2D" parent="Layout/Scenery"]
+
+position = Vector2(7325, 550)
+
+script = ExtResource("3")
+
+kind = "decor"
+
+dimensions = Vector2(50, 32)
+
+prop_name = "grass_tuft"
+
+
+
+
+[node name="Charm060" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(7325, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Decor028" type="Marker2D" parent="Layout/Scenery"]
+
+position = Vector2(7646, 550)
+
+script = ExtResource("3")
+
+kind = "decor"
+
+dimensions = Vector2(50, 32)
+
+prop_name = "grass_tuft"
+
+
+
+
+[node name="Rock018" type="Marker2D" parent="Layout/Rocks"]
+
+position = Vector2(7686, 550)
+
+script = ExtResource("3")
+
+kind = "rock"
+
+dimensions = Vector2(85, 45)
+
+
+
+
+[node name="Charm081" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(7633, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Charm082" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(7666, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Charm083" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(7700, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Decor029" type="Marker2D" parent="Layout/Scenery"]
+
+position = Vector2(8717, 550)
+
+script = ExtResource("3")
+
+kind = "decor"
+
+dimensions = Vector2(50, 32)
+
+prop_name = "grass_tuft"
+
+
+
+
+[node name="Rock019" type="Marker2D" parent="Layout/Rocks"]
+
+position = Vector2(8756, 550)
+
+script = ExtResource("3")
+
+kind = "rock"
+
+dimensions = Vector2(85, 45)
+
+
+
+
+[node name="Charm084" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(8717, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Charm085" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(8731, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Charm086" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(8770, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Decor036" type="Marker2D" parent="Layout/Scenery"]
+
+position = Vector2(9217, 550)
+
+script = ExtResource("3")
+
+kind = "decor"
+
+dimensions = Vector2(50, 32)
+
+prop_name = "grass_tuft"
+
+
+
+
+[node name="Rock024" type="Marker2D" parent="Layout/Rocks"]
+
+position = Vector2(9256, 550)
+
+script = ExtResource("3")
+
+kind = "rock"
+
+dimensions = Vector2(85, 45)
+
+
+
+
+[node name="Charm099" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(9217, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Charm100" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(9230, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Charm101" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(9270, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Decor046" type="Marker2D" parent="Layout/Scenery"]
+
+position = Vector2(10911, 550)
+
+script = ExtResource("3")
+
+kind = "decor"
+
+dimensions = Vector2(50, 32)
+
+prop_name = "grass_tuft"
+
+
+
+
+[node name="Rock032" type="Marker2D" parent="Layout/Rocks"]
+
+position = Vector2(10951, 550)
+
+script = ExtResource("3")
+
+kind = "rock"
+
+dimensions = Vector2(85, 45)
+
+
+
+
+[node name="Charm123" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(10911, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Charm124" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(10925, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Charm125" type="Marker2D" parent="Layout/Charms"]
+
+position = Vector2(10965, 490)
+
+script = ExtResource("3")
+
+kind = "charm"
+
+dimensions = Vector2(22, 22)
+
+
+
+
+[node name="Checkpoint001" type="Marker2D" parent="Layout/Checkpoints"]
+
+position = Vector2(1050, 550)
+
+script = ExtResource("3")
+
+kind = "checkpoint"
+
+dimensions = Vector2(80, 50)
+
+
+
+
+[node name="Checkpoint002" type="Marker2D" parent="Layout/Checkpoints"]
+
+position = Vector2(1600, 550)
+
+script = ExtResource("3")
+
+kind = "checkpoint"
+
+dimensions = Vector2(80, 50)
+
+
+
+
+[node name="Checkpoint003" type="Marker2D" parent="Layout/Checkpoints"]
+
+position = Vector2(2094, 550)
+
+script = ExtResource("3")
+
+kind = "checkpoint"
+
+dimensions = Vector2(80, 50)
+
+
+
+
+[node name="Decor057" type="Marker2D" parent="Layout/Scenery"]
+
+position = Vector2(390, 550)
+
+script = ExtResource("3")
+
+kind = "decor"
+
+dimensions = Vector2(300, 230)
+
+prop_name = "yurt"
+
+
+
+
+[node name="SteppeDetailRock01" type="Marker2D" parent="Layout/Rocks"]
+position = Vector2(3386, 550)
+script = ExtResource("3")
+kind = "rock"
+dimensions = Vector2(46, 24)
+
+[node name="SteppeDetailGrass01" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(3372, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(32, 21)
+prop_name = "grass_tuft"
+
+[node name="SteppeDetailRock02" type="Marker2D" parent="Layout/Rocks"]
+position = Vector2(4006, 550)
+script = ExtResource("3")
+kind = "rock"
+dimensions = Vector2(46, 24)
+
+[node name="SteppeDetailGrass02" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(3992, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(32, 21)
+prop_name = "grass_tuft"
+
+[node name="SteppeDetailRock04" type="Marker2D" parent="Layout/Rocks"]
+position = Vector2(4420, 550)
+script = ExtResource("3")
+kind = "rock"
+dimensions = Vector2(46, 24)
+
+[node name="SteppeDetailGrass04" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(4406, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(32, 21)
+prop_name = "grass_tuft"
+
+[node name="SteppeDetailRock06" type="Marker2D" parent="Layout/Rocks"]
+position = Vector2(5619, 550)
+script = ExtResource("3")
+kind = "rock"
+dimensions = Vector2(46, 24)
+
+[node name="SteppeDetailGrass06" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(5605, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(32, 21)
+prop_name = "grass_tuft"
+
+[node name="SupplyFlaskLow" type="Marker2D" parent="Layout/Charms"]
+position = Vector2(4721, 550)
+script = ExtResource("3")
+kind = "supply"
+dimensions = Vector2(38, 53)
+
+[node name="ZaysanLandmark01" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(625, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(44, 51)
+prop_name = "grass_tuft"
+
+[node name="ZaysanLandmark02" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(679, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(68, 41)
+prop_name = "grass_tuft"
+
+[node name="ZaysanLandmark03" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(769, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(94, 49)
+prop_name = "grass_tuft"
+
+[node name="ZaysanLandmark06" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(1150, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(92, 59)
+prop_name = "rock"
+
+[node name="ZaysanLandmark08" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(1972, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(126, 49)
+prop_name = "grass_tuft"
+
+[node name="ZaysanLandmark09" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(2040, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(185, 104)
+prop_name = "rock"
+
+[node name="ZaysanLandmark11" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(2315, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(137, 235)
+prop_name = "tree"
+
+[node name="ZaysanLandmark12" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(2444, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(150, 59)
+prop_name = "rock"
+
+[node name="ZaysanLandmark14" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(7697, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(105, 107)
+prop_name = "reeds"
+
+[node name="ZaysanLandmark15" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(7737, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(85, 75)
+prop_name = "reeds"
+
+[node name="ZaysanLandmark16" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(7764, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(62, 87)
+prop_name = "reeds"
+
+[node name="ZaysanLandmark17" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(8330, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(92, 98)
+prop_name = "reeds"
+
+[node name="ZaysanLandmark18" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(8371, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(74, 64)
+prop_name = "reeds"
+
+[node name="ZaysanLandmark19" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(8433, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(107, 54)
+prop_name = "rock"
+
+[node name="ZaysanLandmark20" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(11142, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(200, 88)
+prop_name = "rock"
+
+[node name="ZaysanLandmark21" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(11234, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(107, 60)
+prop_name = "grass_tuft"
+
+[node name="ZaysanLandmark23" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(4196, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(147, 221)
+prop_name = "tree"
+
+[node name="ZaysanLandmark34" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(6876, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(91, 47)
+prop_name = "grass_tuft"
+
+[node name="ZaysanLandmark43" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(8567, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(146, 86)
+prop_name = "rock"
+
+[node name="LakeView" type="Marker2D" parent="Layout/Gaps"]
+position = Vector2(8048, 550)
+script = ExtResource("3")
+kind = "scenic_lake"
+dimensions = Vector2(1450, 202)
+
+[node name="WillowNearAul" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(806, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(216, 148)
+prop_name = "tree"
+
+[node name="WillowOnShore" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(7649, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(246, 168)
+prop_name = "tree"
+
+[node name="Checkpoint20" type="Marker2D" parent="Layout/Checkpoints"]
+position = Vector2(4400, 550)
+script = ExtResource("3")
+kind = "checkpoint"
+dimensions = Vector2(80, 50)
+
+[node name="Checkpoint21" type="Marker2D" parent="Layout/Checkpoints"]
+position = Vector2(7004, 550)
+script = ExtResource("3")
+kind = "checkpoint"
+dimensions = Vector2(80, 50)
+
+[node name="Checkpoint22" type="Marker2D" parent="Layout/Checkpoints"]
+position = Vector2(8150, 550)
+script = ExtResource("3")
+kind = "checkpoint"
+dimensions = Vector2(80, 50)
+
+[node name="Checkpoint23" type="Marker2D" parent="Layout/Checkpoints"]
+position = Vector2(10000, 550)
+script = ExtResource("3")
+kind = "checkpoint"
+dimensions = Vector2(80, 50)
+
+[node name="SupplyFlaskReeds" type="Marker2D" parent="Layout/Charms"]
+position = Vector2(8000, 550)
+script = ExtResource("3")
+kind = "supply"
+dimensions = Vector2(38, 53)
+
+[node name="ReedAmbush01" type="Marker2D" parent="Layout/Guards"]
+position = Vector2(3300, 550)
+script = ExtResource("3")
+kind = "guard"
+dimensions = Vector2(80, 50)
+enemy_count = 3
+boar_wave = "piglet,piglet,piglet"
+
+[node name="ReedAmbush02" type="Marker2D" parent="Layout/Guards"]
+position = Vector2(5300, 550)
+script = ExtResource("3")
+kind = "guard"
+dimensions = Vector2(80, 50)
+enemy_count = 3
+boar_wave = "piglet,boar,piglet"
+
+[node name="ReedAmbush03" type="Marker2D" parent="Layout/Guards"]
+position = Vector2(7700, 550)
+script = ExtResource("3")
+kind = "guard"
+dimensions = Vector2(80, 50)
+enemy_count = 4
+boar_wave = "boar,piglet,boar,piglet"
+
+[node name="ReedAmbush04" type="Marker2D" parent="Layout/Guards"]
+position = Vector2(8850, 550)
+script = ExtResource("3")
+kind = "guard"
+dimensions = Vector2(80, 50)
+enemy_count = 3
+boar_wave = "tusker,piglet,piglet"
+
+[node name="ReedAmbush05" type="Marker2D" parent="Layout/Guards"]
+position = Vector2(10610, 550)
+script = ExtResource("3")
+kind = "guard"
+dimensions = Vector2(80, 50)
+enemy_count = 4
+boar_wave = "boar,tusker,piglet,boar"
+
+[node name="ArenaTreeLeft" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(11640, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(170, 250)
+prop_name = "tree"
+
+[node name="ArenaRockRight" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(13560, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(150, 150)
+prop_name = "clay_rock"
+
+[node name="ZaysanFlora01" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(2780, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(184, 184)
+prop_name = "tree"
+
+[node name="ZaysanFlora02" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(2930, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(156, 156)
+prop_name = "tree"
+
+[node name="ZaysanFlora03" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(3900, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(30, 30)
+prop_name = "teresken"
+
+[node name="ZaysanFlora04" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(5050, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(192, 192)
+prop_name = "tree"
+
+[node name="ZaysanFlora05" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(5210, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(164, 164)
+prop_name = "tree"
+
+[node name="ZaysanFlora06" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(6300, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(70, 70)
+prop_name = "calligonum"
+
+[node name="ZaysanFlora07" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(6420, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(32, 32)
+prop_name = "teresken"
+
+[node name="ZaysanFlora08" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(6520, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(26, 26)
+prop_name = "anabasis"
+
+[node name="ZaysanFlora09" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(6700, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(150, 150)
+prop_name = "ferula"
+
+[node name="ZaysanFlora10" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(6900, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(95, 95)
+prop_name = "clay_mound"
+
+[node name="ZaysanFlora11" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(7150, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(130, 130)
+prop_name = "saxaul"
+
+[node name="ZaysanFlora12" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(7350, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(24, 24)
+prop_name = "anabasis"
+
+[node name="ZaysanFlora13" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(7480, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(66, 66)
+prop_name = "calligonum"
+
+[node name="ZaysanFlora14" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(7950, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(192, 192)
+prop_name = "tree"
+
+[node name="ZaysanFlora15" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(8110, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(164, 164)
+prop_name = "tree"
+
+[node name="ZaysanFlora16" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(8700, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(140, 140)
+prop_name = "ferula"
+
+[node name="ZaysanFlora17" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(9350, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(184, 184)
+prop_name = "tree"
+
+[node name="ZaysanFlora18" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(10050, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(135, 135)
+prop_name = "clay_rock"
+
+[node name="ZaysanFlora19" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(10380, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(140, 140)
+prop_name = "saxaul"
+
+[node name="ZaysanFlora20" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(10600, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(30, 30)
+prop_name = "teresken"
+
+[node name="ZaysanFlora21" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(10800, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(150, 150)
+prop_name = "ferula"
+
+[node name="ZaysanFlora22" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(11000, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(100, 100)
+prop_name = "clay_mound"
+
+[node name="ZaysanFlora23" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(11180, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(26, 26)
+prop_name = "anabasis"
+
+[node name="ZaysanFlora24" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(11400, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(70, 70)
+prop_name = "calligonum"
+
+[node name="ZaysanFlora25" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(11560, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(120, 120)
+prop_name = "saxaul"
+
+[node name="ZaysanFlora26" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(12200, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(32, 32)
+prop_name = "teresken"
+
+[node name="ZaysanFlora27" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(12520, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(90, 90)
+prop_name = "clay_mound"
+
+[node name="ZaysanFlora28" type="Marker2D" parent="Layout/Scenery"]
+position = Vector2(12900, 550)
+script = ExtResource("3")
+kind = "decor"
+dimensions = Vector2(140, 140)
+prop_name = "ferula"
