@@ -173,6 +173,7 @@ var deaths := 0
 var damage_taken := 0
 var tutorial := {"move": false, "jump": false, "attack": false, "run": false}
 var banner_text := ""
+var banner_shown := "" # last notice laid out on the plaque
 var banner_timer := 0.0
 var particles: Array[Dictionary] = []
 var qa_enabled := false
@@ -209,6 +210,7 @@ var chapter_screen: Control
 
 func _ready() -> void:
  qa_enabled = OS.has_feature("web") and OS.get_cmdline_user_args().has("--qa")
+ preload("res://scripts/settings.gd").ensure_loaded()
  stage = Chapters.stage(chapter_number)
  character_frames.hero_age=chapter_number
  # Authored scene nodes are the source of truth when an editable Layout exists.
@@ -272,16 +274,13 @@ func _chapter_unlocked() -> bool:
 func _return_title() -> void:
  _open_campaign_map()
 
-## The web demo ("level1_only" export feature) ships chapter I alone.
+## The web demo ("level1_only" export feature) ships chapters I and II.
 static func level_one_only() -> bool:
  return OS.has_feature("level1_only")
 
 func _open_campaign_map() -> void:
  paused = false
  _clear_input()
- if level_one_only():
-  get_tree().reload_current_scene()
-  return
  if ResourceLoader.exists("res://scenes/campaign_map.tscn"):
   get_tree().change_scene_to_file("res://scenes/campaign_map.tscn")
  else:
@@ -310,11 +309,17 @@ func _title() -> void:
  _clear_input()
  panel.hide()
  chapter_screen.configure(chapter_number, stage, completed, _time(best_time))
- chapter_screen.show()
+ # The journey map already presents the chapter, so the cover screen is
+ # skipped and the story starts right away.
+ chapter_screen.hide()
  _refresh_ui()
+ call_deferred("_advance")
 
 func _label(size: int, color := Color("f4e6bf")) -> Label:
  var label := Label.new()
+ # Pixel font sizes snap to the 8-px grid so letters stay crisp.
+ size = 16 if size <= 22 else 24 if size <= 32 else 32 if size <= 46 else 48
+ label.add_theme_font_override("font", preload("res://scripts/ui/pixel_ui.gd").font())
  label.add_theme_font_size_override("font_size", size)
  label.add_theme_color_override("font_color", color)
  label.add_theme_color_override("font_shadow_color", Color("11232b"))
@@ -341,10 +346,52 @@ func _button(text: String) -> Button:
  button.focus_mode = Control.FOCUS_NONE
  button.add_theme_font_size_override("font_size", 22)
  button.add_theme_color_override("font_color", Color("f4e6bf"))
- button.add_theme_stylebox_override("normal", _style(Color("133d48"), Color("c79c53")))
- button.add_theme_stylebox_override("pressed", _style(Color("93682e"), Color("ffdda0")))
- button.add_theme_stylebox_override("hover", _style(Color("28616a"), Color("ffdda0")))
+ var UI = preload("res://scripts/ui/pixel_ui.gd")
+ var pad := Vector4(14, 8, 14, 10)
+ button.add_theme_font_override("font", UI.font())
+ button.add_theme_font_size_override("font_size", 16)
+ button.add_theme_color_override("font_hover_color", UI.GOLD)
+ button.add_theme_stylebox_override("normal", UI.plaque_style(Color(UI.INDIGO, 0.92), UI.GOLD, pad))
+ button.add_theme_stylebox_override("pressed", UI.plaque_style(UI.FELT_DARK, UI.GOLD, pad))
+ button.add_theme_stylebox_override("hover", UI.plaque_style(UI.FELT, UI.GOLD, pad))
  return button
+
+## Dialogue panel, buttons and the elder's bubble use the same felt plaques
+## and pixel font as the title menu and the journey map.
+func _pixel_skin() -> void:
+ var UI = preload("res://scripts/ui/pixel_ui.gd")
+ var font: Font = UI.font()
+ panel.add_theme_stylebox_override("panel", UI.plaque_style(Color(UI.INDIGO, 0.96), UI.GOLD, Vector4(28, 22, 28, 20)))
+ npc_bubble.add_theme_stylebox_override("panel", UI.plaque_style(Color(UI.INDIGO, 0.94), UI.GOLD, Vector4(20, 16, 20, 16)))
+ for label in [heading, npc_text]:
+  label.add_theme_font_override("font", font)
+  label.add_theme_constant_override("shadow_offset_x", 0)
+  label.add_theme_constant_override("shadow_offset_y", 2)
+  label.add_theme_color_override("font_shadow_color", UI.INK)
+  label.add_theme_constant_override("line_spacing", 6)
+ heading.add_theme_color_override("font_color", UI.GOLD)
+ npc_text.add_theme_font_size_override("font_size", 16)
+ npc_text.add_theme_color_override("font_color", UI.WOOL)
+ npc_bubble.size = Vector2(420, 120)
+ npc_text.custom_minimum_size = Vector2(380, 84)
+ for key in ["normal_font", "bold_font", "italics_font"]:
+  body.add_theme_font_override(key, font)
+ body.add_theme_constant_override("line_separation", 8)
+ body.add_theme_color_override("default_color", UI.WOOL)
+ body.add_theme_color_override("font_shadow_color", UI.INK)
+ body.add_theme_constant_override("shadow_offset_x", 0)
+ body.add_theme_constant_override("shadow_offset_y", 2)
+ for button in [primary, secondary]:
+  button.add_theme_font_override("font", font)
+  button.add_theme_font_size_override("font_size", 16)
+  button.add_theme_color_override("font_color", UI.WOOL)
+  button.add_theme_color_override("font_hover_color", UI.GOLD)
+  button.add_theme_color_override("font_pressed_color", UI.GOLD)
+  var pad := Vector4(16, 10, 16, 12)
+  button.add_theme_stylebox_override("normal", UI.plaque_style(UI.FELT, UI.WOOL, pad))
+  button.add_theme_stylebox_override("hover", UI.plaque_style(UI.FELT.lightened(0.12), UI.GOLD, pad))
+  button.add_theme_stylebox_override("pressed", UI.plaque_style(UI.FELT_DARK, UI.GOLD, pad))
+ secondary.add_theme_stylebox_override("normal", UI.plaque_style(UI.INDIGO_DARK, UI.MUTED, Vector4(16, 8, 16, 10)))
 
 func _build_ui() -> void:
  ui = CanvasLayer.new()
@@ -356,7 +403,7 @@ func _build_ui() -> void:
  player_hud = preload("res://scripts/ui/player_hud.gd").new()
  player_hud.name = "PlayerHUD"
  player_hud.position = Vector2(18, 16)
- player_hud.size = Vector2(415, 64)
+ player_hud.size = Vector2(370, 64) # ends before the chapter banner at x 400
  player_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
  root.add_child(player_hud)
  player_hud.setup(chapter_number)
@@ -380,8 +427,8 @@ func _build_ui() -> void:
  fight_call.add_theme_color_override("font_outline_color",Color("30252b"))
  chapter_banner = preload("res://scripts/ui/chapter_banner.gd").new()
  chapter_banner.name = "ChapterBanner"
- chapter_banner.position = Vector2(475, 18)
- chapter_banner.size = Vector2(330, 62)
+ chapter_banner.position = Vector2(400, 18)
+ chapter_banner.size = Vector2(480, 64)
  chapter_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
  root.add_child(chapter_banner)
  hud = _label(22)
@@ -399,10 +446,11 @@ func _build_ui() -> void:
  boss_label = _label(20, Color("ffcc96"))
  boss_label.position = Vector2(690, 22)
  root.add_child(boss_label)
- banner = _label(24, Color("ffe8a1"))
- banner.position = Vector2(300, 35)
- banner.size = Vector2(680, 60)
+ # Short notices (checkpoints, hints) sit on their own felt plaque under the
+ # chapter banner, so the two never overlap.
+ banner = _label(16, Color("ffe8a1"))
  banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+ banner.add_theme_stylebox_override("normal", preload("res://scripts/ui/pixel_ui.gd").plaque_style(Color("1d2a44"), Color("f2c25b"), Vector4(20, 14, 20, 14)))
  root.add_child(banner)
  pause_button = _button("II")
  pause_button.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
@@ -472,6 +520,7 @@ func _build_ui() -> void:
  npc_text.custom_minimum_size = Vector2(310, 75)
  npc_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  npc_bubble.add_child(npc_text)
+ _pixel_skin()
  lesson_arrow = Line2D.new()
  lesson_arrow.width = 6
  lesson_arrow.default_color = Color("ffe394")
@@ -507,9 +556,18 @@ func _add_action(action: String, offset: Vector2, right_side: bool) -> void:
  controls.add_child(button)
  action_buttons[action] = button
 
+## Chapter I story lines follow the language setting.
+func _intro_lines() -> Array:
+ return INTRO if Kazakh.enabled else INTRO_RU
+
+func _outro_lines() -> Array:
+ if chapter_number != 1:
+  return stage.outro
+ return OUTRO if Kazakh.enabled else OUTRO_RU
+
 ## Chapter I text in Kazakh; other chapters keep the source line.
 func _kk(text: String) -> String:
- return Kazakh.t(text) if chapter_number == 1 else text
+ return Kazakh.t(text) if chapter_number <= 2 else text
 
 func _show_panel(title: String, text: String, action: String) -> void:
  title = _kk(title)
@@ -522,32 +580,32 @@ func _show_panel(title: String, text: String, action: String) -> void:
  panel.offset_top = 34 if story else -265
  panel.offset_bottom = 342 if story else 265
  panel.grow_vertical = Control.GROW_DIRECTION_BOTH
- primary.custom_minimum_size.y = 58
- body.add_theme_font_size_override("normal_font_size",23)
- body.add_theme_font_size_override("bold_font_size",25)
- if story and chapter_number==1:
+ primary.custom_minimum_size.y = 48
+ body.add_theme_font_size_override("normal_font_size",16)
+ body.add_theme_font_size_override("bold_font_size",16)
+ if story and chapter_number<=2:
   # Subtitle strip pinned above the bottom edge: it grows upward, so a
   # longer line never pushes the button off screen.
   body.custom_minimum_size = Vector2(950,24)
-  body.add_theme_font_size_override("normal_font_size",20)
-  body.add_theme_font_size_override("bold_font_size",21)
-  primary.custom_minimum_size.y = 40
+  body.add_theme_font_size_override("normal_font_size",16)
+  body.add_theme_font_size_override("bold_font_size",16)
+  primary.custom_minimum_size.y = 38
   panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
   panel.offset_bottom = 346
   panel.offset_top = 346 - 150
  var compact := lesson_open and not story
  if compact:
   # Control hints: a small card near the top that leaves the field visible.
-  body.custom_minimum_size = Vector2(500,40)
-  body.add_theme_font_size_override("normal_font_size",19)
-  body.add_theme_font_size_override("bold_font_size",20)
-  primary.custom_minimum_size.y = 40
+  body.custom_minimum_size = Vector2(600,40)
+  body.add_theme_font_size_override("normal_font_size",16)
+  body.add_theme_font_size_override("bold_font_size",16)
+  primary.custom_minimum_size.y = 38
   panel.grow_vertical = Control.GROW_DIRECTION_END
-  panel.offset_left = -290
-  panel.offset_right = 290
+  panel.offset_left = -340
+  panel.offset_right = 340
   panel.offset_top = -262
   panel.offset_bottom = -262 + 150
- heading.add_theme_font_size_override("font_size",24 if compact else ((22 if chapter_number==1 else 26) if story else 38))
+ heading.add_theme_font_size_override("font_size",16 if compact or story else 24)
  _clear_input()
  if is_instance_valid(chapter_screen):
   chapter_screen.hide()
@@ -573,11 +631,11 @@ func _advance() -> void:
   _restart(false)
   phase = Phase.INTRO
   dialog_index = 0
-  _show_dialog(INTRO)
+  _show_dialog(_intro_lines())
  elif phase == Phase.INTRO:
   dialog_index += 1
-  if dialog_index < INTRO.size():
-   _show_dialog(INTRO)
+  if dialog_index < _intro_lines().size():
+   _show_dialog(_intro_lines())
   else:
    phase = Phase.EXPLORE
    panel.hide()
@@ -589,8 +647,8 @@ func _advance() -> void:
   panel.hide()
  elif phase == Phase.OUTRO:
   dialog_index += 1
-  if dialog_index < OUTRO.size():
-   _show_dialog(OUTRO)
+  if dialog_index < _outro_lines().size():
+   _show_dialog(_outro_lines())
   else:
    phase = Phase.WON
    _show_results()
@@ -871,7 +929,7 @@ func _view_margin() -> float:
  return 640.0*(1.0/lens-1.0) if lens<1.0 else 0.0
 ## Screen shake moves the whole world layer, so actors shake with the ground.
 func _shake_offset() -> Vector2:
- if shake<=0.05:
+ if shake<=0.05 or not preload("res://scripts/settings.gd").shake:
   return Vector2.ZERO
  var t:=Time.get_ticks_msec()*0.001
  return Vector2(sin(t*70.0),cos(t*53.0))*shake
@@ -903,6 +961,14 @@ func _block_by_bodies(old_x:float, next_x:float, feet_y:float) -> float:
   elif old_x>=center and next_x<old_x:
    next_x=maxf(next_x,minf(old_x,float(body.r)+HERO_HALF_WIDTH))
  return next_x
+
+## Terrain drag (a ford slows the horse); 1.0 is open ground.
+func _ground_speed_factor(_x: float) -> float:
+ return 1.0
+
+## Enemies on the main route, for the HUD counter (subclasses count them).
+func _enemy_total() -> int:
+ return 0
 
 func _combo_enabled() -> bool:
  return chapter_number==1 and not _is_mounted()
@@ -1047,6 +1113,7 @@ func _tick(delta: float) -> void:
   speed = 315.0 if sprinting else 235.0
  if hero.y > FLOOR_Y + 8 and _in_shallows(hero.x):
   speed *= 0.55
+ speed *= _ground_speed_factor(hero.x)
  var horizontal_speed := movement * speed
  if _combo_enabled():
   if attack_timer>0.0 and combo_step>0:
@@ -1128,7 +1195,7 @@ func _pickups() -> void:
   for i in range(herd_tracks.size()):
    if not found_tracks.has(i) and absf(hero.x-herd_tracks[i])<86 and grounded:
     found_tracks[i]=true
-    _notice((Kazakh.HERD_CLUES if chapter_number==1 else HERD_CLUES)[mini(i,HERD_CLUES.size()-1)])
+    _notice((Kazakh.HERD_CLUES if chapter_number==1 and Kazakh.enabled else HERD_CLUES)[mini(i,HERD_CLUES.size()-1)])
     audio.play("tutorial")
  for i in range(route_charms.size()):
   if not collected.has(i) and hero.distance_to(route_charms[i]) < 35:
@@ -1231,8 +1298,8 @@ func _register_normal_hit() -> void:
 
 func _weapon_rect() -> Rect2:
  if air_kick:return Rect2(hero.x-38,minf(dive_previous_y,hero.y)-5,76,absf(hero.y-dive_previous_y)+65)
- var reach := 175.0 if _is_mounted() else 150.0
- var height := 156.0 if _is_mounted() else 101.0
+ var reach := 190.0 if _is_mounted() else 150.0
+ var height := 170.0 if _is_mounted() else 101.0
  return Rect2(hero.x + (0.0 if facing > 0 else -reach), hero.y-height, reach, height)
 
 func _can_hit(target: Rect2, key: String) -> bool:
@@ -1373,8 +1440,7 @@ func _move_hero_step(delta: float, horizontal_speed: float) -> void:
  var next_x := clampf(hero.x + horizontal_speed * delta, ARENA_START + 40 if phase == Phase.FIGHT else 50, WORLD_END - 80)
  if arena_lock.y>arena_lock.x:
   next_x=clampf(next_x,arena_lock.x+30.0,arena_lock.y-30.0)
- if chapter_number==1:
-  next_x=_block_by_bodies(old.x,next_x,hero.y)
+ next_x=_block_by_bodies(old.x,next_x,hero.y)
  var old_floor:=_floor_at(old.x)
  if old_floor<10000 and old.y>old_floor+0.1:
   old.y=old_floor
@@ -1498,7 +1564,7 @@ func _unused_npc_text() -> void:
  var lines := ["Держи путь вправо. Перед краем оврага прыгни!", "Держись тропы. Не пропусти тренировочный манекен.", "Удар копья достаёт впереди. Подойди и бей J / G."]
  if chapter_number >= 3:
   lines = ["Через широкую пропасть иди по подвесным платформам.", "Перед прыжком выбери место приземления.", "Пережди выпад противника и отвечай точным ударом."]
- if chapter_number == 1:
+ if chapter_number == 1 and Kazakh.enabled:
   lines = Kazakh.ELDER_TIPS
  npc_text.text = _kk("Старейшина") + "\n" + lines[int(elapsed / 4.0) % lines.size()]
  npc_bubble.position = Vector2(clampf(_elder_x() - camera_x - 150, 15, 905), 245)
@@ -1613,7 +1679,7 @@ func _finish_level() -> void:
  if best_time<=0 or elapsed<best_time:
   best_time=elapsed
  _save_progress()
- _show_dialog(OUTRO if chapter_number==1 else stage.outro)
+ _show_dialog(_outro_lines())
 
 func _tick_cinematic(dt:float) -> void:
  if victory_timer>=0:
@@ -1692,20 +1758,20 @@ func _draw_victory_line() -> void:
  var box:=Rect2(clampf(p.x-230,20,790),p.y-(275 if _is_mounted() else 225),465,64)
  draw_style_box(_style(Color("173b3a"),Color("edcf88")),box)
  draw_colored_polygon(PackedVector2Array([Vector2(p.x-9,box.end.y),Vector2(p.x+9,box.end.y),p-Vector2(0,135)]),Color("173b3a"))
- draw_multiline_string(ThemeDB.fallback_font,box.position+Vector2(16,25),victory_line,HORIZONTAL_ALIGNMENT_LEFT,430,19,-1,Color("fff2ce"))
+ draw_multiline_string(preload("res://scripts/ui/pixel_ui.gd").font(),box.position+Vector2(16,25),_kk(victory_line),HORIZONTAL_ALIGNMENT_LEFT,430,16,-1,Color("fff2ce"))
 
 func _show_results() -> void:
  var stars := 1 + int(collected.size() >= route_charms.size()*0.65) + int(deaths == 0)
  var title: String = "Вернёмся сильнее" if chapter_number == 5 else _kk("Уровень %d завершён") % chapter_number
- _show_panel(title,_kk("%s\n\nНаграды: %d / 3 · Время: %s\nНаходки: %d · Поражений: %d\n\n%s") % [_kk(stage.title),stars,_time(elapsed),collected.size(),deaths,"Отряд отступил. Память о поединке останется с воинами." if chapter_number == 5 else _kk("Демо-нұсқа: бірінші деңгей аяқталды." if level_one_only() else "Новая глава открыта на карте пути.")],"На карту пути")
- if level_one_only() or not ResourceLoader.exists("res://scenes/campaign_map.tscn"):
+ _show_panel(title,_kk("%s\n\nНаграды: %d / 3 · Время: %s\nНаходки: %d · Поражений: %d\n\n%s") % [_kk(stage.title),stars,_time(elapsed),collected.size(),deaths,"Отряд отступил. Память о поединке останется с воинами." if chapter_number == 5 else _kk("Демо-версия: вторая глава пройдена. Продолжение — скоро!") if level_one_only() and chapter_number >= 2 else _kk("Новая глава открыта на карте пути.")],"На карту пути")
+ if not ResourceLoader.exists("res://scenes/campaign_map.tscn"):
   primary.text=_kk("Повторить уровень")
  secondary.hide()
 
 func _story_markup(text: String) -> String:
  var formatted := text.replace("[","\uff3b").replace("]","\uff3d")
  for word in ["Ерасыл","Кабанбай","Старейшина","Зайсан","Аягоз"] + Kazakh.NAMES:
-  formatted = formatted.replace(word,"[color=#f2c76f][b]"+word+"[/b][/color]")
+  formatted = formatted.replace(word,"[color=#f2c25b][b]"+word+"[/b][/color]")
  for word in ["Прыжок","прыжок","копьё","Копьё","Бег","Пробел","Shift"] + Kazakh.CONTROLS:
   formatted = formatted.replace(word,"[color=#92d3c1]"+word+"[/color]")
  return "[center]"+formatted+"[/center]"
@@ -1777,7 +1843,7 @@ func _refresh_ui() -> void:
  lesson_hint.visible=false
  lesson_arrow.visible=lesson_hint.visible
  hud.text = "ЕРАСЫЛ"
- loot_label.text = _kk("Асыки  %d") % collected.size() if chapter_number==1 else "Асыки  %d     Враги  %d / 20" % [collected.size(),defeated_enemies.size()]
+ loot_label.text = _kk("Асыки  %d") % collected.size() if chapter_number==1 else _kk("Асыки  %d     Враги  %d / %d") % [collected.size(),defeated_enemies.size(),_enemy_total()]
  objective.text = _kk("ГЛАВА I  /  Защити табун" if phase == Phase.FIGHT else "ГЛАВА I  /  Найди лошадей у реки >")
  if phase == Phase.FIGHT:
   hint.text = {"approach": "Держи дистанцию. Кабан готовится к броску.", "windup": "СЕЙЧАС БРОСОК! Прыжок — пробел · Бег — K", "charge": "УКЛОНЯЙСЯ!", "recover": "АТАКУЙ СБОКУ! Копьё — J", "stagger": "Есть попадание! Отойди и приготовься к броску."}.get(boar_state, "")
@@ -1803,7 +1869,17 @@ func _refresh_ui() -> void:
  sound_button.text = _kk("ВЫКЛ" if muted else "ЗВУК")
  sound_button.tooltip_text = _kk("Звук: включить / выключить (M)")
  boss_label.visible = false
- banner.text = banner_text
+ if banner_shown != banner_text:
+  banner_shown = banner_text
+  # Break long notices ourselves (no autowrap), so the plaque hugs the text.
+  var rows := preload("res://scripts/ui/pixel_ui.gd").wrap_lines(banner_text, 712.0, 16)
+  var text_width := 0.0
+  for row in rows:
+   text_width = maxf(text_width, banner.get_theme_font("font").get_string_size(row, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x)
+  var box_width := text_width + 48.0
+  banner.text = "\n".join(rows)
+  banner.size = Vector2(box_width, 0)
+  banner.position = Vector2(roundf(640.0 - box_width * 0.5), 96)
  banner.visible = active and countdown<=0.0 and banner_timer > 0 and not lesson_open and not exploration.inside
  for action in action_buttons:
   action_buttons[action].visible = _control_unlocked(action)

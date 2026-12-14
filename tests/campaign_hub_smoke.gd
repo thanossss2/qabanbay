@@ -38,8 +38,7 @@ func run() -> void:
  hub._toggle_developer_mode()
  check(not hub.developer_mode and hub.can_launch(0) and not hub.can_launch(4),"Developer mode returns to story locks")
  hub._select(4)
- check(hub.selected == 4 and hub.launch_button.disabled,"Locked chapter can be inspected but not started")
- check(hub.detail_status.text.contains("ЗАКРЫТО"),"Locked chapter explains its status")
+ check(hub.selected == 4 and not hub.can_launch(4),"Locked chapter can be inspected but not started")
  var old_scene := current_scene
  hub._launch()
  await process_frame

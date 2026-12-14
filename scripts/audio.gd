@@ -30,6 +30,8 @@ func _ready() -> void:
  for i in range(10):
   var player := AudioStreamPlayer.new()
   player.volume_db = -13
+  if AudioServer.get_bus_index("SFX") >= 0:
+   player.bus = "SFX"
   add_child(player)
   players.append(player)
  set_chapter(chapter)
@@ -62,6 +64,8 @@ func start_score() -> void:
  music = AudioStreamPlayer.new()
  add_child(music)
  music.volume_db = -18
+ if AudioServer.get_bus_index("Music") >= 0:
+  music.bus = "Music"
  var track := load("res://art/audio/trail/chapter-%d.wav" % chapter) as AudioStreamWAV
  if track:
   track.loop_mode = AudioStreamWAV.LOOP_FORWARD

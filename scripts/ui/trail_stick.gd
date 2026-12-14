@@ -22,14 +22,20 @@ func track(index: int, point: Vector2, pressed: bool, starting: bool) -> bool:
  return true
 
 func _draw() -> void:
- var p := size * 0.5
- draw_circle(p,74,Color("171b22aa"))
- draw_arc(p,71,0,TAU,64,Color("d5c19ebd"),2,true)
- for side in [-1,1]:
-  var tip := p + Vector2(side*56,0)
-  draw_polyline(PackedVector2Array([tip+Vector2(-side*8,-7),tip,tip+Vector2(-side*8,7)]),Color("eddbb2ad"),3,true)
- var thumb := p + displacement*43
- draw_circle(thumb+Vector2(0,3),26,Color("10242ecb"))
- draw_circle(thumb,25,Color("406965ee") if owner_id!=-1 else Color("375356e0"))
- draw_arc(thumb,24,0,TAU,48,Color("f2d393"),2,true)
- draw_colored_polygon(PackedVector2Array([thumb+Vector2(0,-6),thumb+Vector2(6,0),thumb+Vector2(0,6),thumb+Vector2(-6,0)]),Color("ddc99b"))
+ # Pixel-art stick on the same ×2 grid as the menu.
+ var UI = preload("res://scripts/ui/pixel_ui.gd")
+ var p := (size * 0.25).floor()
+ draw_set_transform(Vector2.ZERO, 0.0, Vector2(2, 2))
+ UI.disc(self, p, 36, Color(0.07, 0.06, 0.1, 0.55))
+ UI.ring(self, p, 36, UI.INK, 1)
+ UI.ring(self, p, 35, Color(UI.GOLD, 0.8), 1)
+ var chevron := ["X...", "XX..", ".XX.", "..XX", ".XX.", "XX..", "X..."]
+ UI.bitmap(self, p + Vector2(24, -3), chevron, Color(UI.WOOL, 0.8))
+ UI.bitmap(self, p + Vector2(-28, -3), chevron, Color(UI.WOOL, 0.8), 1, true)
+ var thumb := (p + displacement * 21.0).floor()
+ UI.disc(self, thumb + Vector2(0, 2), 13, Color(0, 0, 0, 0.4))
+ UI.disc(self, thumb, 13, UI.INK)
+ UI.disc(self, thumb, 12, UI.GOLD)
+ UI.disc(self, thumb, 10, UI.FELT if owner_id != -1 else UI.INDIGO)
+ UI.bitmap(self, thumb - Vector2(2, 2), ["..X..", ".XXX.", "XXXXX", ".XXX.", "..X.."], UI.GOLD)
+ draw_set_transform(Vector2.ZERO)

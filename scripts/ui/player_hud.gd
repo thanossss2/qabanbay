@@ -1,7 +1,7 @@
 extends Control
 
-const IVORY := Color("f4ebcf")
-const BRONZE := Color("c5a76b")
+const IVORY := Color("f3e3bf")
+const BRONZE := Color("f2c25b")
 const INK := Color("141a20ec")
 var face: Texture2D
 var age := 1
@@ -15,7 +15,8 @@ var last_ratio := 1.0
 func setup(chapter: int, enemy := false) -> void:
  age = chapter
  mirrored = enemy
- fighter = ("ҚАБАН" if age == 1 else "АРСЛАН") if enemy else ("ЕРАСЫЛ" if age == 1 else "КАБАНБАЙ")
+ var kk: bool = preload("res://scripts/kazakh.gd").enabled
+ fighter = (("ҚАБАН" if kk else "КАБАН") if age == 1 else "АРСЛАН") if enemy else ("ЕРАСЫЛ" if age == 1 else ("ҚАБАНБАЙ" if kk else "КАБАНБАЙ"))
  if not enemy:
   face = load("res://art/animation/batyr-portraits.png")
  texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -55,8 +56,9 @@ func _draw() -> void:
  var side:=1 if mirrored else -1
  draw_colored_polygon(PackedVector2Array([fin+Vector2(side*22,15),fin+Vector2(0,15),fin+Vector2(side*6,21),fin+Vector2(side*25,21)]),BRONZE)
  var align:=HORIZONTAL_ALIGNMENT_RIGHT if mirrored else HORIZONTAL_ALIGNMENT_LEFT
- draw_string(ThemeDB.fallback_font,Vector2(start,53)+Vector2(1,2),fighter,align,length,19,Color("12171b"))
- draw_string(ThemeDB.fallback_font,Vector2(start,53),fighter,align,length,19,IVORY)
+ var font: Font = preload("res://scripts/ui/pixel_ui.gd").font()
+ draw_string(font,Vector2(start,52)+Vector2(0,2),fighter,align,length,16,Color("1a1210"))
+ draw_string(font,Vector2(start,52),fighter,align,length,16,IVORY)
  if not mirrored and face:
   var cell:=face.get_width()/3.0
   var i:=0 if age==1 else 1 if age<=3 else 2

@@ -59,10 +59,11 @@ func draw(node: Node2D, outro: bool, line: int, t: float, clock: float) -> void:
  var title: String = shot.get("title", "")
  if title != "":
   var alpha: float = shot.get("title_alpha", 1.0)
-  var font := ThemeDB.fallback_font
-  var size := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 40)
-  node.draw_string(font, Vector2(640 - size.x * 0.5 + 2, 182), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 40, Color(0, 0, 0, alpha * 0.6))
-  node.draw_string(font, Vector2(640 - size.x * 0.5, 180), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 40, Color(1.0, 0.92, 0.72, alpha))
+  var font: Font = preload("res://scripts/ui/pixel_ui.gd").font()
+  var size := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 32)
+  var x := roundf(640 - size.x * 0.5)
+  node.draw_string(font, Vector2(x, 184), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 32, Color(0.1, 0.07, 0.06, alpha * 0.8))
+  node.draw_string(font, Vector2(x, 180), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 32, Color(0.95, 0.76, 0.36, alpha))
  var fade: float = shot.get("fade", 0.0)
  if fade > 0.0:
   node.draw_rect(Rect2(0, 0, 1280, 720), Color(0, 0, 0, fade))
